@@ -14,7 +14,7 @@ npm install
 npm run demo
 ```
 
-Відкрийте http://127.0.0.1:5199, введіть будь-яку пошту і код `123456`. Дані демо зникають після зупинки (Ctrl+C). Google і сповіщення у демо не працюють.
+Відкрийте http://127.0.0.1:5199, натисніть «Увійти в демо». Дані демо зникають після зупинки (Ctrl+C). Сповіщення у демо не працюють.
 
 ## Налаштування
 
@@ -37,33 +37,16 @@ npm run demo
 
 **Authentication → URL Configuration**: у **Site URL** і в **Redirect URLs** впишіть адресу сайту, разом із `/` у кінці.
 
-### 4. Вхід за кодом із листа
-
-Вбудована пошта Supabase не надсилає листи стороннім людям, тому потрібна своя скринька.
-
-1. Створіть окрему скриньку Gmail для застосунку, увімкніть двоетапну перевірку і створіть [пароль застосунку](https://myaccount.google.com/apppasswords).
-2. Supabase, **Authentication → Emails → SMTP Settings**, увімкніть Custom SMTP:
-   - Host `smtp.gmail.com`, Port `465`
-   - Username і Sender email: адреса скриньки
-   - Password: пароль застосунку
-   - Sender name: `Трекер дедлайнів`
-3. **Authentication → Emails → Templates**: у двох шаблонах, **Confirm signup** і **Magic Link**, замініть тему на `Код для входу`, а текст на:
-
-```html
-<p>Ваш код для входу в «Трекер дедлайнів»:</p>
-<p style="font-size:28px;letter-spacing:4px"><strong>{{ .Token }}</strong></p>
-<p>Якщо ви не входили, просто проігноруйте цей лист.</p>
-```
-
-### 5. Вхід через Google
+### 4. Вхід через Google
 
 1. У Supabase відкрийте **Authentication → Sign In / Providers → Google** і скопіюйте **Callback URL**.
-2. У [Google Cloud Console](https://console.cloud.google.com) створіть проєкт, відкрийте **Google Auth Platform** і заповніть назву застосунку та пошту. Аудиторія: **External**.
+2. У [Google Cloud Console](https://console.cloud.google.com) створіть проєкт, відкрийте **Google Auth Platform** і заповніть назву застосунку та пошту. Аудиторія: **External**. На сторінці **Branding** вкажіть адресу сайту, адресу `privacy.html` на ньому і додайте домени сайту та Supabase.
 3. **Clients → Create client → Web application**: у **Authorized redirect URIs** вставте Callback URL.
 4. Скопіюйте Client ID і Client secret у налаштування Google в Supabase та увімкніть провайдера.
 5. **Audience → Publish app**: інакше увійдуть лише додані вручну тестові користувачі.
+6. У Supabase в тому самому розділі **Providers** вимкніть **Email**: він не використовується.
 
-### 6. Нагадування
+### 5. Нагадування
 
 1. **Edge Functions → Deploy a new function → Via Editor**: назва `send-reminders`, вставте вміст `supabase/functions/send-reminders/index.ts` і розгорніть.
 2. У налаштуваннях функції вимкніть **Verify JWT with legacy secret**. Функція має власну перевірку: без секрету з бази вона відмовляє.

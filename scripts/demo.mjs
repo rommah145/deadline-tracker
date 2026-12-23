@@ -1,5 +1,5 @@
 // Локальна демонстрація без акаунта Supabase: npm run demo
-// Лише для цього комп'ютера. Код входу завжди 123456, дані зникають після зупинки.
+// Лише для цього комп'ютера, вхід однією кнопкою, дані зникають після зупинки.
 import http from 'node:http'
 import { createServer } from 'vite'
 import { createDb, createUser, queryAs } from './local-db.mjs'
@@ -84,9 +84,7 @@ const api = http.createServer(async (req, res) => {
     const token = (req.headers.authorization ?? '').replace('Bearer ', '').split('.')
     const userId = token.length === 3 ? parse(token[1]).sub : null
 
-    if (url.pathname === '/auth/v1/otp') return send(200, {})
     if (url.pathname === '/auth/v1/verify') {
-      if (body.token !== '123456') return send(403, { code: 403, error_code: 'otp_expired', msg: 'Token has expired or is invalid' })
       return send(200, session(await createUser(db, body.email), body.email))
     }
     if (url.pathname === '/auth/v1/token') {
@@ -104,6 +102,7 @@ api.listen(API_PORT, '127.0.0.1')
 
 process.env.VITE_SUPABASE_URL = `http://127.0.0.1:${API_PORT}`
 process.env.VITE_SUPABASE_KEY = 'demo'
+process.env.VITE_DEMO = '1'
 const vite = await createServer({ server: { host: '127.0.0.1', port: 5199, strictPort: true } })
 await vite.listen()
-console.log('Демо: http://127.0.0.1:5199  Будь-яка пошта, код 123456')
+console.log('Демо: http://127.0.0.1:5199')
