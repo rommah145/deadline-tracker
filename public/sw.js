@@ -52,6 +52,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || url.origin !== self.location.origin) return
 
   if (request.mode === 'navigate') {
+    // Інші сторінки (privacy.html) не мають замінити збережений застосунок
+    if (url.pathname !== new URL(self.registration.scope).pathname) return
     // Спершу мережа, щоб оновлення приходили одразу; без інтернету - збережена копія
     event.respondWith(
       fetch(request)

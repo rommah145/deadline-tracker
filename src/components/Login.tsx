@@ -96,6 +96,11 @@ export function Login() {
           Увійти через Google
         </button>
       )}
+      <p>
+        <a className="muted" href="./privacy.html">
+          Політика конфіденційності
+        </a>
+      </p>
     </main>
   )
 }
